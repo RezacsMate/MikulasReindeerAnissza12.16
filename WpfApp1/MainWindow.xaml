@@ -6,7 +6,64 @@
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
         Title="Mikulas" Height="550" Width="900" WindowStartupLocation="CenterScreen">
-    <Grid>
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Foreground" Value="DarkGreen" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content}"
+                             Value="Mukulas renszarvas-nyilvantarto">
+                    <Setter Property="FontSize" Value="28" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="Foreground" Value="DarkRed" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Height" Value="35" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Background" Value="WhiteSmoke" />
+            <Setter Property="Foreground" Value="DarkSlateGray" />
+        </Style>
+        <Style TargetType="Separator">
+            <Setter Property="Margin" Value="5" />
+        </Style>
+        <Style x:Key="SectionHeadingStyle" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="ReindeerCountStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Foreground" Value="DarkGreen" />
+        </Style>
+        <Style x:Key="AddButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="ForestGreen" />
+        </Style>
+        <Style x:Key="DeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="DarkOrange" />
+        </Style>
+        <Style x:Key="ClearButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="DarkRed" />
+        </Style>
+    </Window.Resources>
+    <Grid Background="FloralWhite">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="*" />
@@ -23,14 +80,28 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Content="Renszarvasok" />
-            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}" />
-            <Label Grid.Row="2" Content="db" />
+            <Label Grid.Row="0" Content="Rénszarvasok" Style="{StaticResource SectionHeadingStyle}" />
+            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}"
+                     SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                     SelectionMode="Single" />
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="Rénszarvasok száma:" />
+                <TextBlock Grid.Column="1" Text="{Binding ReindeerCount}" VerticalAlignment="Center" Style="{StaticResource ReindeerCountStyle}" />
+            </Grid>
         </Grid>
-        <StackPanel Grid.Row="1" Grid.Column="1">
-            <Label Content="Rendeer controlla" />
-            <Label Content="new Rendeer" />
+        <StackPanel Grid.Row="1" Grid.Column="1" Background="Honeydew">
+            <Label Content="Rénszarvasok kezelése" Style="{StaticResource SectionHeadingStyle}" />
+            <Label Content="Új rénszarvas neve" />
             <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Add" Command="{Binding AddCommand}" Style="{StaticResource AddButtonStyle}" />
+            <Separator />
+            <Label Content="Rénszarvasok törlése" />
+            <Button Content="Delete" Command="{Binding DeleteCommand}" Style="{StaticResource DeleteButtonStyle}" />
+            <Button Content="Clear" Command="{Binding ClearCommand}" Style="{StaticResource ClearButtonStyle}" />
         </StackPanel>
     </Grid>
 </Window>
