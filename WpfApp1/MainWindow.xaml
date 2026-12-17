@@ -80,7 +80,7 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Content="Rénszarvasok" Style="{StaticResource SectionHeadingStyle}" />
+            <Label Grid.Row="0" Content="renszarvasok" Style="{StaticResource SectionHeadingStyle}" />
             <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}"
                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                      SelectionMode="Single" />
@@ -89,19 +89,19 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Label Grid.Column="0" Content="Rénszarvasok száma:" />
+                <Label Grid.Column="0" Content="Rnszarvasok szama:" />
                 <TextBlock Grid.Column="1" Text="{Binding ReindeerCount}" VerticalAlignment="Center" Style="{StaticResource ReindeerCountStyle}" />
             </Grid>
         </Grid>
         <StackPanel Grid.Row="1" Grid.Column="1" Background="Honeydew">
-            <Label Content="Rénszarvasok kezelése" Style="{StaticResource SectionHeadingStyle}" />
-            <Label Content="Új rénszarvas neve" />
+            <Label Content="renszarvasok kezelese" Style="{StaticResource SectionHeadingStyle}" />
+            <Label Content="uj renszarvas neve" />
             <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}" />
             <Button Content="Add" Command="{Binding AddCommand}" Style="{StaticResource AddButtonStyle}" />
             <Separator />
-            <Label Content="Rénszarvasok törlése" />
-            <Button Content="Delete" Command="{Binding DeleteCommand}" Style="{StaticResource DeleteButtonStyle}" />
-            <Button Content="Clear" Command="{Binding ClearCommand}" Style="{StaticResource ClearButtonStyle}" />
+            <Label Content="renszarvasok torlese" />
+            <Button Content="delete" Command="{Binding DeleteCommand}" Style="{StaticResource DeleteButtonStyle}" />
+            <Button Content="clear" Command="{Binding ClearCommand}" Style="{StaticResource ClearButtonStyle}" />
         </StackPanel>
     </Grid>
 </Window>
